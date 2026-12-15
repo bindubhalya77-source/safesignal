@@ -3,20 +3,220 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WhatsApp Contact Form</title>
+<title>SafeSignal - Women's Safety SOS</title>
 <style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background-color: #ffffff;
+    background-color: #f8fafc;
     color: #1f2937;
-    padding: 24px;
-    margin: 0;
   }
 
-  .form-container {
-    max-width: 600px;
+  /* Top Navigation Bar */
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 40px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #f1f5f9;
   }
 
+  .brand {
+    font-size: 20px;
+    font-weight: 800;
+    color: #5b3cc4;
+    letter-spacing: -0.5px;
+  }
+
+  .demo-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: #475569;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* Main Container */
+  .main-container {
+    max-width: 720px;
+    margin: 40px auto;
+    padding: 0 20px;
+  }
+
+  /* Cards */
+  .card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 44px 32px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    border: 1px solid #f1f5f9;
+    margin-bottom: 24px;
+  }
+
+  .hero-card {
+    text-align: center;
+  }
+
+  .subtitle {
+    font-size: 12px;
+    font-weight: 700;
+    color: #5b3cc4;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .hero-title {
+    font-size: 38px;
+    font-weight: 800;
+    color: #1e293b;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  .hero-desc {
+    font-size: 15px;
+    color: #64748b;
+    line-height: 1.5;
+    max-width: 480px;
+    margin: 0 auto 36px auto;
+  }
+
+  /* Glowing Red SOS Button */
+  .sos-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 32px;
+  }
+
+  .sos-btn {
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #f43f5e, #e11d48);
+    border: none;
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 28px rgba(225, 29, 72, 0.45);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .sos-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 36px rgba(225, 29, 72, 0.65);
+  }
+
+  .sos-btn:active {
+    transform: scale(0.97);
+  }
+
+  .sos-text {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    line-height: 1.1;
+  }
+
+  .sos-sub {
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 4px;
+    opacity: 0.95;
+  }
+
+  .disclaimer {
+    font-size: 13px;
+    color: #64748b;
+  }
+
+  /* Location Alert Panel */
+  .alert-panel {
+    display: none;
+    margin-top: 28px;
+    padding: 20px;
+    background-color: #fff1f2;
+    border: 1px solid #fecdd3;
+    border-radius: 12px;
+    text-align: left;
+  }
+
+  .alert-panel h4 {
+    color: #be123c;
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+
+  .alert-panel p {
+    font-size: 14px;
+    color: #334155;
+    margin-bottom: 14px;
+    line-height: 1.4;
+  }
+
+  .action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .btn-map {
+    background-color: #ffffff;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-block;
+  }
+
+  .btn-map:hover {
+    background-color: #f8fafc;
+  }
+
+  .btn-whatsapp {
+    background-color: #16a34a;
+    color: #ffffff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-whatsapp:hover {
+    background-color: #15803d;
+  }
+
+  .btn-copy {
+    background-color: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-copy:hover {
+    background-color: #e2e8f0;
+  }
+
+  /* Contact Form Section */
   .form-group {
     margin-bottom: 20px;
   }
@@ -39,7 +239,6 @@
     background-color: #ffffff;
     border: 1px solid #d1d5db;
     border-radius: 6px;
-    box-sizing: border-box;
     outline: none;
     transition: border-color 0.2s;
   }
@@ -57,7 +256,13 @@
     font-size: 12.5px;
     color: #6b7280;
     margin-top: 6px;
-    margin-bottom: 0;
+  }
+
+  .btn-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 22px;
   }
 
   .btn-add {
@@ -69,12 +274,27 @@
     border: none;
     border-radius: 6px;
     cursor: pointer;
-    margin-bottom: 22px;
     transition: background-color 0.2s;
   }
 
   .btn-add:hover {
     background-color: #4a2fa6;
+  }
+
+  .btn-clear {
+    background-color: transparent;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .btn-clear:hover {
+    color: #e11d48;
+    border-color: #fecdd3;
   }
 
   select {
@@ -86,37 +306,104 @@
     padding-right: 38px;
     cursor: pointer;
   }
+
+  @media (max-width: 600px) {
+    .navbar {
+      padding: 16px 20px;
+    }
+    .hero-title {
+      font-size: 28px;
+    }
+    .card {
+      padding: 32px 20px;
+    }
+  }
 </style>
 </head>
 <body>
 
-<div class="form-container">
-  <!-- Contact Name -->
-  <div class="form-group">
-    <label for="contactName">Contact name</label>
-    <input type="text" id="contactName" placeholder="Example: Alex">
-  </div>
+  <!-- Top Header -->
+  <header class="navbar">
+    <div class="brand">SafeSignal</div>
+    <div class="demo-tag">STUDENT PROJECT DEMO</div>
+  </header>
 
-  <!-- WhatsApp Number -->
-  <div class="form-group">
-    <label for="whatsappNumber">WhatsApp number with country code</label>
-    <input type="tel" id="whatsappNumber" placeholder="Example: 919876543210" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
-    <p class="helper-text">Enter digits only, including your country code.</p>
-  </div>
+  <main class="main-container">
+    <!-- Hero SOS Card -->
+    <section class="card hero-card">
+      <div class="subtitle">WOMEN'S SAFETY</div>
+      <h1 class="hero-title">Reach your trusted people<br>quickly.</h1>
+      <p class="hero-desc">Press SOS to create an alert with your current location. You choose whether to share it.</p>
 
-  <!-- Add Contact Button -->
-  <button type="button" class="btn-add" onclick="addContact()">Add contact</button>
+      <div class="sos-wrapper">
+        <button type="button" class="sos-btn" id="sosBtn" onclick="triggerSOS()">
+          <span class="sos-text">SOS</span>
+          <span class="sos-sub" id="sosSubText">Get my location</span>
+        </button>
+      </div>
 
-  <!-- Dropdown Selector -->
-  <div class="form-group">
-    <label for="contactSelect">Choose a contact to share with</label>
-    <select id="contactSelect">
-      <option value="">No contact selected</option>
-    </select>
-  </div>
-</div>
+      <p class="disclaimer">Demo only. No alert will be sent automatically.</p>
+
+      <!-- Location Result & Open Options -->
+      <div class="alert-panel" id="alertPanel">
+        <h4>Location Ready to Share</h4>
+        <p id="locationDetails">Fetching coordinates...</p>
+        <div class="action-buttons">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-map" id="openMapLink">Open Location in Google Maps</a>
+          <button type="button" class="btn-whatsapp" onclick="shareViaWhatsApp()">Share Alert on WhatsApp</button>
+          <button type="button" class="btn-copy" id="copyBtn" onclick="copyLocationLink()">Copy Link</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Management Card -->
+    <section class="card">
+      <div class="form-group">
+        <label for="contactName">Contact name</label>
+        <input type="text" id="contactName" placeholder="Example: Alex">
+      </div>
+
+      <div class="form-group">
+        <label for="whatsappNumber">WhatsApp number with country code</label>
+        <input type="tel" id="whatsappNumber" placeholder="Example: 919876543210" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+        <p class="helper-text">Enter digits only, including your country code.</p>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-add" onclick="addContact()">Add contact</button>
+        <button type="button" class="btn-clear" onclick="clearContacts()">Clear saved</button>
+      </div>
+
+      <div class="form-group" style="margin-bottom: 0;">
+        <label for="contactSelect">Choose a contact to share with</label>
+        <select id="contactSelect">
+          <option value="">No contact selected</option>
+        </select>
+      </div>
+    </section>
+  </main>
 
 <script>
+  let currentMapUrl = '';
+
+  // Load saved contacts from localStorage when page opens
+  window.addEventListener('DOMContentLoaded', () => {
+    const savedContacts = JSON.parse(localStorage.getItem('safeSignalContacts')) || [];
+    const select = document.getElementById('contactSelect');
+
+    savedContacts.forEach(contact => {
+      const option = document.createElement('option');
+      option.value = contact.number;
+      option.textContent = `${contact.name} (${contact.number})`;
+      select.appendChild(option);
+    });
+
+    if (savedContacts.length > 0) {
+      select.value = savedContacts[savedContacts.length - 1].number;
+    }
+  });
+
+  // Add Contact to Dropdown & Save to localStorage
   function addContact() {
     const nameInput = document.getElementById('contactName');
     const numberInput = document.getElementById('whatsappNumber');
@@ -130,204 +417,7 @@
       return;
     }
 
-    // Create new option in dropdown
-    const option = document.createElement('option');
-    option.value = number;
-    option.textContent = `${name} (${number})`;
-    select.appendChild(option);
-
-    // Automatically select the newly added contact
-    select.value = number;
-
-    // Clear input fields
-    nameInput.value = '';
-    numberInput.value = '';
-  }
-</script>
-
-</body>
-</html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    const savedContacts = JSON.parse(localStorage.getItem('safeSignalContacts')) || [];
+    savedContacts.push({ name, number });
+    localStorage.setItem('safeSignalContacts', JSON.stringify(savedContacts));
 
