@@ -1,8 +1,12 @@
+
 const sosButton = document.getElementById("sosButton");
 const statusText = document.getElementById("status");
 const alertPanel = document.getElementById("alertPanel");
 const alertMessage = document.getElementById("alertMessage");
 const mapLink = document.getElementById("mapLink");
+const shareButton = document.getElementById("shareButton");
+
+let currentAlertMessage = "";
 
 if (sosButton) {
     sosButton.addEventListener("click", function () {
@@ -10,9 +14,12 @@ if (sosButton) {
         statusText.textContent = "Getting your location...";
 
         if (!navigator.geolocation) {
-            statusText.textContent = "Location is not supported.";
+            statusText.textContent =
+                "Location is not supported by this browser.";
             return;
         }
+
+        sosButton.disabled = true;
 
         navigator.geolocation.getCurrentPosition(
             function (position) {
@@ -23,73 +30,68 @@ if (sosButton) {
                 const locationURL =
                     `https://www.google.com/maps?q=${lat},${lon}`;
 
-                alertMessage.textContent =
-                    "Your location: " + lat + ", " + lon;
+                currentAlertMessage =
+                    "Emergency alert! I may need help. My current location: "
+                    + locationURL;
+
+                alertMessage.textContent = currentAlertMessage;
 
                 mapLink.href = locationURL;
                 alertPanel.hidden = false;
 
                 statusText.textContent =
                     "Location found successfully!";
+
+                sosButton.disabled = false;
             },
 
             function (error) {
                 statusText.textContent =
-                    "Location error: " + error.message;
+                    "Unable to get location: " + error.message;
+
+                sosButton.disabled = false;
             }
         );
     });
 }
-const contactSelect = document.getElementById("contactSelect");
-const contactList = document.getElementById("contactList");
 
-let contacts = JSON.parse(
-    localStorage.getItem("safeSignalContacts") || "[]"
-);
+if (shareButton) {
+    shareButton.addEventListener("click", async function () {
 
-function displayContacts() {
-    contactSelect.innerHTML =
-        '<option value="">Choose your contact</option>';
+        if (!currentAlertMessage) {
+            statusText.textContent =
+                "Please press SOS first.";
+            return;
+        }
 
-    contactList.innerHTML = "";
+        if (navigator.share) {
+            try {
+                await navigator.share({
+                    title: "SafeSignal Emergency Alert",
+                    text: currentAlertMessage
+                });
 
-    contacts.forEach((contact, index) => {
-        const option = document.createElement("option");
-        option.value = index;
-        option.textContent = contact.name;
-        contactSelect.appendChild(option);
-
-        const li = document.createElement("li");
-        li.textContent = contact.name + " - " + contact.phone;
-        contactList.appendChild(li);
-    });
-}
-const contactSelect = document.getElementById("contactSelect");
-const contactList = document.getElementById("contactList");
-
-let contacts = JSON.parse(
-    localStorage.getItem("safeSignalContacts") || "[]"
-);
-
-function displayContacts() {
-    contactSelect.innerHTML =
-        '<option value="">Choose your contact</option>';
-
-    contactList.innerHTML = "";
-
-    contacts.forEach((contact, index) => {
-        const option = document.createElement("option");
-        option.value = index;
-        option.textContent = contact.name;
-        contactSelect.appendChild(option);
-
-        const li = document.createElement("li");
-        li.textContent = contact.name + " - " + contact.phone;
-        contactList.appendChild(li);
+                statusText.textContent =
+                    "Alert shared successfully.";
+            } catch (error) {
+                if (error.name !== "AbortError") {
+                    statusText.textContent =
+                        "Unable to share the alert.";
+                }
+            }
+        } else {
+            try {
+                await navigator.clipboard.writeText(currentAlertMessage);
+                statusText.textContent =
+                    "Alert copied. You can paste and share it.";
+            } catch (error) {
+                statusText.textContent =
+                    "Sharing is not supported on this browser.";
+            }
+        }
     });
 }
 
-displayContacts();
 
 
 
