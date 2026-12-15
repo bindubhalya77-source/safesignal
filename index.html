@@ -1705,6 +1705,386 @@
     var number = numberInput.value.trim();
 
     if (!name || !number) {
+     <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SafeSignal - Women's Safety SOS</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f8fafc;
+    color: #1f2937;
+  }
+
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 40px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  .brand {
+    font-size: 20px;
+    font-weight: 800;
+    color: #5b3cc4;
+  }
+
+  .demo-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: #475569;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .main-container {
+    max-width: 720px;
+    margin: 40px auto;
+    padding: 0 20px;
+  }
+
+  .card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 44px 32px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    border: 1px solid #f1f5f9;
+    margin-bottom: 24px;
+  }
+
+  .hero-card {
+    text-align: center;
+  }
+
+  .subtitle {
+    font-size: 12px;
+    font-weight: 700;
+    color: #5b3cc4;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .hero-title {
+    font-size: 38px;
+    font-weight: 800;
+    color: #1e293b;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  .hero-desc {
+    font-size: 15px;
+    color: #64748b;
+    line-height: 1.5;
+    max-width: 480px;
+    margin: 0 auto 36px auto;
+  }
+
+  .sos-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 32px;
+  }
+
+  .sos-btn {
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #f43f5e, #e11d48);
+    border: none;
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 28px rgba(225, 29, 72, 0.45);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .sos-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 36px rgba(225, 29, 72, 0.65);
+  }
+
+  .sos-text {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    line-height: 1.1;
+  }
+
+  .sos-sub {
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+
+  .disclaimer {
+    font-size: 13px;
+    color: #64748b;
+  }
+
+  .alert-panel {
+    display: none;
+    margin-top: 28px;
+    padding: 20px;
+    background-color: #fff1f2;
+    border: 1px solid #fecdd3;
+    border-radius: 12px;
+    text-align: left;
+  }
+
+  .alert-panel h4 {
+    color: #be123c;
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+
+  .alert-panel p {
+    font-size: 14px;
+    color: #334155;
+    margin-bottom: 14px;
+    line-height: 1.4;
+  }
+
+  .action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .btn-map {
+    background-color: #ffffff;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .btn-whatsapp {
+    background-color: #16a34a;
+    color: #ffffff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  input[type="text"],
+  input[type="tel"],
+  select {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 15px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    outline: none;
+  }
+
+  .helper-text {
+    font-size: 12.5px;
+    color: #6b7280;
+    margin-top: 6px;
+  }
+
+  .btn-add {
+    background-color: #5b3cc4;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-bottom: 22px;
+  }
+</style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="brand">SafeSignal</div>
+    <div class="demo-tag">STUDENT PROJECT DEMO</div>
+  </header>
+
+  <main class="main-container">
+    <section class="card hero-card">
+      <div class="subtitle">WOMEN'S SAFETY</div>
+      <h1 class="hero-title">Reach your trusted people<br>quickly.</h1>
+      <p class="hero-desc">Press SOS to automatically open your location and send an alert immediately.</p>
+
+      <div class="sos-wrapper">
+        <button type="button" class="sos-btn" id="sosBtn">
+          <span class="sos-text">SOS</span>
+          <span class="sos-sub" id="sosSubText">Get my location</span>
+        </button>
+      </div>
+
+      <p class="disclaimer">Add and select a contact below so WhatsApp opens automatically.</p>
+
+      <div class="alert-panel" id="alertPanel">
+        <h4 id="alertTitle">Location Ready</h4>
+        <p id="locationDetails"></p>
+        <div class="action-buttons">
+          <a href="#" target="_blank" class="btn-map" id="openMapLink">Open Location in Google Maps</a>
+          <button type="button" class="btn-whatsapp" id="sendWaBtn">Send on WhatsApp</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="form-group">
+        <label for="contactName">Contact name</label>
+        <input type="text" id="contactName" placeholder="Example: Alex">
+      </div>
+
+      <div class="form-group">
+        <label for="whatsappNumber">WhatsApp number with country code</label>
+        <input type="tel" id="whatsappNumber" placeholder="Example: 919876543210">
+        <p class="helper-text">Enter digits only, including your country code.</p>
+      </div>
+
+      <button type="button" class="btn-add" id="addContactBtn">Add contact</button>
+
+      <div class="form-group" style="margin-bottom: 0;">
+        <label for="contactSelect">Choose a contact to share with</label>
+        <select id="contactSelect">
+          <option value="">No contact selected</option>
+        </select>
+      </div>
+    </section>
+  </main>
+
+<script>
+  var currentMapUrl = "";
+
+  // Digits only for phone number
+  document.getElementById("whatsappNumber").addEventListener("input", function () {
+    this.value = this.value.replace(/[^0-9]/g, "");
+  });
+
+  // Add contact to dropdown
+  document.getElementById("addContactBtn").addEventListener("click", function () {
+    var name = document.getElementById("contactName").value.trim();
+    var number = document.getElementById("whatsappNumber").value.trim();
+    var select = document.getElementById("contactSelect");
+
+    if (!name || !number) {
+      alert("Please enter both contact name and WhatsApp number.");
+      return;
+    }
+
+    var opt = document.createElement("option");
+    opt.value = number;
+    opt.textContent = name + " (" + number + ")";
+    select.appendChild(opt);
+    select.value = number;
+
+    document.getElementById("contactName").value = "";
+    document.getElementById("whatsappNumber").value = "";
+  });
+
+  // Open WhatsApp with location message
+  function launchWhatsApp(number, mapUrl) {
+    var msg = "SOS! I need help. My live location: " + mapUrl;
+    var waUrl = "https://wa.me" + number + "?text=" + encodeURIComponent(msg);
+    window.open(waUrl, "_blank");
+  }
+
+  document.getElementById("sendWaBtn").addEventListener("click", function () {
+    var number = document.getElementById("contactSelect").value;
+    if (!number) {
+      alert("Please add and select a contact first.");
+      return;
+    }
+    launchWhatsApp(number, currentMapUrl);
+  });
+
+  // SOS button click
+  document.getElementById("sosBtn").addEventListener("click", function () {
+    var sosSubText = document.getElementById("sosSubText");
+    var alertPanel = document.getElementById("alertPanel");
+    var alertTitle = document.getElementById("alertTitle");
+    var locationDetails = document.getElementById("locationDetails");
+    var openMapLink = document.getElementById("openMapLink");
+    var selectedNumber = document.getElementById("contactSelect").value;
+
+    sosSubText.textContent = "Locating...";
+
+    function onLocationSuccess(lat, lng, isFallback) {
+      currentMapUrl = "https://google.com" + lat + "," + lng;
+      sosSubText.textContent = "Location Ready";
+
+      if (isFallback) {
+        alertTitle.textContent = "Demo Location Loaded (Enable Browser GPS for Exact Pin)";
+        locationDetails.textContent = "Coordinates: " + lat + ", " + lng + " (Open via Live Server / HTTPS for exact GPS).";
+      } else {
+        alertTitle.textContent = "Live GPS Location Found";
+        locationDetails.textContent = "Exact Coordinates: " + lat + ", " + lng;
+      }
+
+      openMapLink.href = currentMapUrl;
+      alertPanel.style.display = "block";
+
+      // Automatically open Google Maps
+      window.open(currentMapUrl, "_blank");
+
+      // If a contact is selected, also open WhatsApp automatically
+      if (selectedNumber) {
+        launchWhatsApp(selectedNumber, currentMapUrl);
+      }
+    }
+
+    if (!navigator.geolocation) {
+      onLocationSuccess("13.076200", "77.503800", true);
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      function (pos) {
+        onLocationSuccess(pos.coords.latitude.toFixed(6), pos.coords.longitude.toFixed(6), false);
+      },
+      function (err) {
+        alert("Location error (" + err.message + "). Loading fallback location—make sure Location Services are ON and open via Live Server.");
+        onLocationSuccess("13.076200", "77.503800", true);
+      },
+      { enableHighAccuracy: true, timeout: 8000 }
+    );
+  });
+</script>
+
+</body>
+</html>
+
 
 
 
