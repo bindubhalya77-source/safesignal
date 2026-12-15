@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeSignal | Safety Alert Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">SafeSignal</div>
+    <span class="demo-label">STUDENT PROJECT DEMO</span>
+</header>
+
+<main class="container">
+    <section class="hero">
+        <p class="eyebrow">WOMEN'S SAFETY</p>
+        <h1>Reach your trusted people quickly.</h1>
+        <p class="intro">
+            Press SOS to create an alert with your current location. You choose
+            whether to share it.
+        </p>
+
+        <button id="sosButton" class="sos-button" type="button">
+            SOS
+            <span>Get my location</span>
+        </button>
+
+        <p id="status" class="status" role="status">
+            Demo only. No alert will be sent automatically.
+        </p>
+
+        <div id="alertPanel" class="alert-panel" hidden>
+            <h2>Alert message ready</h2>
+            <p id="alertMessage"></p>
+            <a id="mapLink" href="#" target="_blank" rel="noopener noreferrer">
+                View location on map
+            </a>
+
+            <div class="button-row">
+                <button id="shareButton" class="button primary" type="button">
+                    Share alert
+                </button>
+                <button id="whatsappButton" class="button secondary" type="button">
+                    Share with selected contact
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Trusted contacts</h2>
+        <p class="muted">
+            Contacts are saved only in this browser on this device.
+        </p>
+
+        <form id="contactForm">
+            <label for="contactName">Contact name</label>
+            <input id="contactName" type="text" placeholder="Example: Alex" required>
+
+            <label for="contactPhone">WhatsApp number with country code</label>
+            <input
+                    id="contactPhone"
+                    type="tel"
+                    placeholder="Example: 919876543210"
+                    required
+            >
+            <small>Enter digits only, including your country code.</small>
+
+            <button class="button primary add-button" type="submit">
+                Add contact
+            </button>
+        </form>
+
+        <div class="contact-select">
+            <label for="contactSelect">Choose a contact to share with</label>
+            <select id="contactSelect">
+                <option value="">No contact selected</option>
+            </select>
+        </div>
+
+        <ul id="contactList" class="contact-list"></ul>
+    </section>
+
+    <section class="card tips">
+        <h2>Safety information</h2>
+        <p>
+            This is a student project prototype. It is not connected to emergency
+            services and cannot guarantee that anyone will receive or respond to
+            an alert. In a real emergency, contact your local emergency services.
+        </p>
+    </section>
+</main>
+
+<footer>SafeSignal · Community project prototype</footer>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+:root {
+    --ink: #202334;
+    --muted: #676b7a;
+    --purple: #633be8;
+    --purple-dark: #4d2ac6;
+    --pale: #f5f2ff;
+    --border: #e5e3ed;
+    --red: #d92d55;
+    --white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #faf9fc;
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px max(20px, calc((100% - 1000px) / 2));
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    color: var(--purple);
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.demo-label {
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.container {
+    width: min(100% - 32px, 720px);
+    margin: 34px auto;
+}
+
+.hero,
+.card {
+    padding: 28px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 8px 28px rgba(36, 28, 68, 0.05);
+}
+
+.hero {
+    text-align: center;
+}
+
+.eyebrow {
+    margin: 0 0 8px;
+    color: var(--purple);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(1.8rem, 6vw, 2.7rem);
+    line-height: 1.12;
+}
+
+.intro {
+    max-width: 510px;
+    margin: 14px auto 22px;
+    color: var(--muted);
+}
+
+.sos-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto;
+    border: 8px solid #ffe3ea;
+    border-radius: 50%;
+    background: var(--red);
+    color: var(--white);
+    cursor: pointer;
+    font-size: 2rem;
+    font-weight: 800;
+    box-shadow: 0 8px 22px rgba(217, 45, 85, 0.24);
+}
+
+.sos-button span {
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.sos-button:hover {
+    background: #bd2045;
+}
+
+.sos-button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+.status {
+    min-height: 24px;
+    margin: 16px 0 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.alert-panel {
+    margin-top: 22px;
+    padding: 20px;
+    border: 1px solid #d9d0ff;
+    border-radius: 14px;
+    background: var(--pale);
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.alert-panel h2,
+.card h2 {
+    margin-top: 0;
+}
+
+.alert-panel a {
+    color: var(--purple-dark);
+    font-weight: 700;
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.button {
+    padding: 11px 16px;
+    border: 0;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.primary {
+    background: var(--purple);
+    color: var(--white);
+}
+
+.primary:hover {
+    background: var(--purple-dark);
+}
+
+.secondary {
+    border: 1px solid var(--purple);
+    background: var(--white);
+    color: var(--purple-dark);
+}
+
+.card {
+    margin-top: 20px;
+}
+
+.muted,
+form small {
+    color: var(--muted);
+}
+
+form label,
+.contact-select label {
+    display: block;
+    margin: 16px 0 6px;
+    font-size: 0.92rem;
+    font-weight: 700;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbc8d5;
+    border-radius: 9px;
+    background: var(--white);
+    font: inherit;
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid #c8baff;
+    border-color: var(--purple);
+}
+
+form small {
+    display: block;
+    margin-top: 5px;
+}
+
+.add-button {
+    margin-top: 16px;
+}
+
+.contact-list {
+    display: grid;
+    gap: 8px;
+    padding: 0;
+    list-style: none;
+}
+
+.contact-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.delete-button {
+    border: 0;
+    background: transparent;
+    color: #b4233d;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.tips {
+    background: #fffdf5;
+}
+
+.tips p {
+    margin-bottom: 0;
+}
+
+footer {
+    padding: 10px 16px 24px;
+    color: var(--muted);
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 500px) {
+    .hero,
+    .card {
+        padding: 21px;
+    }
+
+    .button-row {
+        flex-direction: column;
+    }
+
+    .button-row .button {
+        width: 100%;
+    }
+
+    .demo-label {
+        font-size: 0.62rem;
+    }
+}
